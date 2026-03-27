@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "title": "Python Programming Foundations",
+    "provider": "Coursera",
+    "url": "https://www.coursera.org/search?query=python%20programming",
+    "level": "Beginner",
+    "skills": ["Python", "Git"]
+  },
+  {
+    "id": 2,
+    "title": "SQL for Data Analysis",
+    "provider": "DataCamp",
+    "url": "https://www.datacamp.com/search?q=sql",
+    "level": "Beginner",
+    "skills": ["SQL", "Data Analysis"]
+  },
+  {
+    "id": 3,
+    "title": "Machine Learning Specialization",
+    "provider": "Coursera",
+    "url": "https://www.coursera.org/search?query=machine%20learning",
+    "level": "Intermediate",
+    "skills": ["Machine Learning", "scikit-learn", "Statistics"]
+  },
+  {
+    "id": 4,
+    "title": "Natural Language Processing Path",
+    "provider": "Coursera",
+    "url": "https://www.coursera.org/search?query=natural%20language%20processing",
+    "level": "Intermediate",
+    "skills": ["NLP", "Python", "Machine Learning"]
+  },
+  {
+    "id": 5,
+    "title": "Generative AI with Large Language Models",
+    "provider": "Coursera",
+    "url": "https://www.coursera.org/search?query=generative%20ai%20large%20language%20models",
+    "level": "Intermediate",
+    "skills": ["LLMs", "Prompt Engineering", "RAG"]
+  },
+  {
+    "id": 6,
+    "title": "FastAPI in Practice",
+    "provider": "Pluralsight",
+    "url": "https://www.pluralsight.com/search?q=fastapi",
+    "level": "Intermediate",
+    "skills": ["FastAPI", "APIs", "Python"]
+  },
+  {
+    "id": 7,
+    "title": "React Front-End Engineering",
+    "provider": "Frontend Masters",
+    "url": "https://frontendmasters.com/courses/",
+    "level": "Intermediate",
+    "skills": ["React", "TypeScript", "HTML/CSS"]
+  },
+  {
+    "id": 8,
+    "title": "Node.js API Design",
+    "provider": "Udemy",
+    "url": "https://www.udemy.com/courses/search/?q=node%20api",
+    "level": "Intermediate",
+    "skills": ["Node.js", "APIs", "JavaScript"]
+  },
+  {
+    "id": 9,
+    "title": "AWS Cloud Foundations",
+    "provider": "AWS Skill Builder",
+    "url": "https://skillbuilder.aws/search?text=aws",
+    "level": "Beginner",
+    "skills": ["AWS", "DevOps"]
+  },
+  {
+    "id": 10,
+    "title": "Docker and Kubernetes Bootcamp",
+    "provider": "Udemy",
+    "url": "https://www.udemy.com/courses/search/?q=docker%20kubernetes",
+    "level": "Intermediate",
+    "skills": ["Docker", "Kubernetes", "CI/CD"]
+  },
+  {
+    "id": 11,
+    "title": "Power BI Data Analyst Track",
+    "provider": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/training/browse/?terms=power%20bi",
+    "level": "Intermediate",
+    "skills": ["Power BI", "Data Visualization", "Excel"]
+  },
+  {
+    "id": 12,
+    "title": "Tableau for Business Intelligence",
+    "provider": "Coursera",
+    "url": "https://www.coursera.org/search?query=tableau",
+    "level": "Intermediate",
+    "skills": ["Tableau", "Data Visualization"]
+  },
+  {
+    "id": 13,
+    "title": "Data Engineering with Python",
+    "provider": "DataCamp",
+    "url": "https://www.datacamp.com/search?q=data%20engineering",
+    "level": "Intermediate",
+    "skills": ["ETL", "Python", "SQL"]
+  },
+  {
+    "id": 14,
+    "title": "MLOps Fundamentals",
+    "provider": "Coursera",
+    "url": "https://www.coursera.org/search?query=mlops",
+    "level": "Advanced",
+    "skills": ["MLOps", "Docker", "AWS"]
+  },
+  {
+    "id": 15,
+    "title": "PyTorch for Deep Learning",
+    "provider": "Udemy",
+    "url": "https://www.udemy.com/courses/search/?q=pytorch",
+    "level": "Intermediate",
+    "skills": ["PyTorch", "Deep Learning", "Machine Learning"]
+  },
+  {
+    "id": 16,
+    "title": "Computer Vision Foundations",
+    "provider": "Coursera",
+    "url": "https://www.coursera.org/search?query=computer%20vision",
+    "level": "Intermediate",
+    "skills": ["Computer Vision", "Python"]
+  },
+  {
+    "id": 17,
+    "title": "Product Analytics Fundamentals",
+    "provider": "Amplitude Academy",
+    "url": "https://academy.amplitude.com/",
+    "level": "Intermediate",
+    "skills": ["Product Analytics", "SQL", "Statistics"]
+  },
+  {
+    "id": 18,
+    "title": "Cybersecurity Operations Essentials",
+    "provider": "Coursera",
+    "url": "https://www.coursera.org/search?query=cybersecurity",
+    "level": "Beginner",
+    "skills": ["Cybersecurity", "Linux"]
+  }
+]

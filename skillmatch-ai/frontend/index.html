@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMatch AI</title>
+  <meta
+    name="description"
+    content="SkillMatch AI is an AI-powered career matching platform for resume parsing, skill extraction, job matching, gap analysis, course recommendations, and career path prediction."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient grid-overlay"></div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">S</span>
+        <span class="brand-copy">
+          <strong>SkillMatch AI</strong>
+          <span>Career intelligence for modern talent</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#demo">Demo</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#tech-stack">Tech Stack</a>
+      </nav>
+
+      <a class="nav-cta" href="#demo">Try The Demo</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">AI-Powered Career Matching Platform</span>
+          <h1>Match resumes to the right careers with premium AI precision.</h1>
+          <p class="hero-text">
+            Parse resumes, extract core skills, identify role fit, surface growth gaps, recommend learning paths,
+            and predict the next career move with a single workflow.
+          </p>
+
+          <div class="hero-actions">
+            <a class="primary-btn" href="#demo">Analyze Resume</a>
+            <a class="secondary-btn" href="#features">Explore Features</a>
+          </div>
+
+          <div class="hero-stats">
+            <article class="stat-card">
+              <span class="stat-label">Live Job Roles</span>
+              <strong id="jobsStat">26</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Analyses Run</span>
+              <strong id="analysesStat">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">API Status</span>
+              <strong id="apiStatusText">Checking...</strong>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-visual glass-card">
+          <div class="hero-badge">
+            <span class="status-dot"></span>
+            AI Match Engine
+          </div>
+
+          <div class="hero-panel">
+            <div class="panel-header">
+              <h2>Career Snapshot</h2>
+              <span class="panel-pill">Realtime</span>
+            </div>
+
+            <div class="panel-score">
+              <span>Top Fit</span>
+              <strong>94%</strong>
+              <p>AI/ML Engineer at Neuron Forge</p>
+            </div>
+
+            <div class="mini-progress-list">
+              <div class="mini-progress">
+                <span>Resume Parsing</span>
+                <div><i class="progress-92"></i></div>
+              </div>
+              <div class="mini-progress">
+                <span>Skill Mapping</span>
+                <div><i class="progress-88"></i></div>
+              </div>
+              <div class="mini-progress">
+                <span>Career Projection</span>
+                <div><i class="progress-81"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <span class="floating-tag floating-tag-one">Python + ML</span>
+          <span class="floating-tag floating-tag-two">FastAPI</span>
+          <span class="floating-tag floating-tag-three">Gap Analysis</span>
+          <span class="floating-tag floating-tag-four">Course Path</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo section" id="demo">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Live Demo</span>
+          <h2>Drop in a resume or paste skills to see the full career match flow.</h2>
+          <p>Use a PDF, DOCX, or TXT resume, or quickly test the engine with a skill summary.</p>
+        </div>
+
+        <div class="demo-grid">
+          <article class="glass-card demo-card">
+            <div class="card-header">
+              <h3>Resume Analysis</h3>
+              <span class="status-pill" id="apiStatusBadge">Checking API</span>
+            </div>
+
+            <div class="upload-zone" id="resumeDropzone" tabindex="0">
+              <input type="file" id="resumeInput" accept=".pdf,.docx,.txt">
+              <div class="upload-copy">
+                <strong>Drag and drop your resume</strong>
+                <p>or click to upload a PDF, DOCX, or TXT file.</p>
+                <span class="upload-chip" id="selectedFile">No file selected</span>
+              </div>
+            </div>
+
+            <label class="field-label" for="skillsInput">Skills or profile summary</label>
+            <textarea
+              id="skillsInput"
+              rows="6"
+              placeholder="Example: Python, SQL, Machine Learning, NLP, FastAPI, Docker"
+            ></textarea>
+
+            <div class="demo-actions">
+              <button class="primary-btn" id="analyzeBtn" type="button">Analyze Career Fit</button>
+              <button class="secondary-btn" id="clearBtn" type="button">Reset</button>
+            </div>
+
+            <p class="helper-text" id="demoFeedback">Upload a resume or paste skills to begin.</p>
+          </article>
+
+          <article class="glass-card insight-card">
+            <div class="card-header">
+              <h3>What You’ll Get</h3>
+              <span class="panel-pill">5 outputs</span>
+            </div>
+
+            <div class="insight-list">
+              <div>
+                <strong>Resume parsing</strong>
+                <p>Pulls readable text from PDF, DOCX, and TXT files.</p>
+              </div>
+              <div>
+                <strong>Skill extraction</strong>
+                <p>Finds normalized skills and removes duplicates using spaCy.</p>
+              </div>
+              <div>
+                <strong>Job matching</strong>
+                <p>Scores fit across seeded roles using TF-IDF and cosine similarity.</p>
+              </div>
+              <div>
+                <strong>Gap analysis</strong>
+                <p>Highlights required, high-priority, and nice-to-have gaps.</p>
+              </div>
+              <div>
+                <strong>Career path prediction</strong>
+                <p>Builds a practical roadmap for now, +6 weeks, and +3 months.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="results section" id="resultsSection">
+      <div class="container">
+        <div class="section-heading section-heading-inline">
+          <div>
+            <span class="eyebrow">Analysis Results</span>
+            <h2>Role fit, skill evidence, and growth roadmap in one view.</h2>
+          </div>
+          <p id="resultSummary">Run an analysis to unlock recommendations.</p>
+        </div>
+
+        <div class="results-layout">
+          <article class="glass-card extracted-card">
+            <div class="card-header">
+              <h3>Extracted Skills</h3>
+              <span class="panel-pill">Normalized</span>
+            </div>
+            <div class="tag-cloud" id="skillsTags">
+              <span class="empty-state-pill">Your extracted skills will appear here.</span>
+            </div>
+          </article>
+
+          <article class="glass-card matches-card">
+            <div class="card-header">
+              <h3>Top Job Matches</h3>
+              <span class="panel-pill">Top 6 roles</span>
+            </div>
+            <div class="matches-grid" id="matchesGrid">
+              <div class="empty-state-card">
+                <strong>No results yet</strong>
+                <p>Analyze a resume or skill summary to generate ranked job cards.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gap-analysis section" id="gap-analysis">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Gap Analysis</span>
+          <h2>See which missing skills matter most and what to learn next.</h2>
+          <p>Each gap is categorized by urgency and mapped to a recommended course when available.</p>
+        </div>
+
+        <div class="gap-grid" id="gapsGrid">
+          <div class="empty-state-card">
+            <strong>No gaps yet</strong>
+            <p>Gap analysis will appear here after you run a match.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="career-path section" id="career-path">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Career Path Prediction</span>
+          <h2>Follow a practical timeline from right now to the next 3 months.</h2>
+          <p>A clear progression path helps turn insight into momentum.</p>
+        </div>
+
+        <div class="timeline" id="careerTimeline">
+          <div class="empty-state-card">
+            <strong>No timeline yet</strong>
+            <p>Your personalized career path will be generated after analysis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">How It Works</span>
+          <h2>Five steps from resume upload to career action plan.</h2>
+        </div>
+
+        <div class="step-grid">
+          <article class="step-card glass-card">
+            <span>01</span>
+            <h3>Upload or paste</h3>
+            <p>Drop in a resume or paste your profile summary to kick off the workflow.</p>
+          </article>
+          <article class="step-card glass-card">
+            <span>02</span>
+            <h3>Parse and extract</h3>
+            <p>We extract readable text, identify normalized skills, and clean duplicates.</p>
+          </article>
+          <article class="step-card glass-card">
+            <span>03</span>
+            <h3>Match careers</h3>
+            <p>TF-IDF and cosine similarity compare your profile against job role datasets.</p>
+          </article>
+          <article class="step-card glass-card">
+            <span>04</span>
+            <h3>Spot gaps</h3>
+            <p>Required, high-priority, and nice-to-have skills are ranked by impact.</p>
+          </article>
+          <article class="step-card glass-card">
+            <span>05</span>
+            <h3>Plan the next move</h3>
+            <p>Recommended courses and a three-stage roadmap make progress concrete.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="features section" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Features</span>
+          <h2>Built for premium product feel and real backend intelligence.</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card glass-card">
+            <h3>Resume Parsing</h3>
+            <p>Supports PDF, DOCX, and TXT ingestion with text extraction logic on the backend.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>Skill Extraction</h3>
+            <p>spaCy-driven normalization maps messy inputs into consistent, deduplicated skill tags.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>Job Matching</h3>
+            <p>Ranks roles by semantic similarity and weighted skill overlap for more useful scoring.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>Gap Analysis</h3>
+            <p>Surfaces the most meaningful missing skills across the best-fit roles.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>Course Guidance</h3>
+            <p>Maps gaps to recommended learning paths from the seeded course dataset.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>Career Timeline</h3>
+            <p>Generates next-step guidance for the present, the next 6 weeks, and 3 months out.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tech-stack section" id="tech-stack">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Tech Stack</span>
+          <h2>Modern frontend polish meets a practical AI backend.</h2>
+        </div>
+
+        <div class="stack-grid">
+          <article class="stack-card glass-card">
+            <h3>Frontend</h3>
+            <p>HTML, CSS, and JavaScript with glassmorphism, dynamic rendering, and drag-and-drop upload.</p>
+          </article>
+          <article class="stack-card glass-card">
+            <h3>Backend</h3>
+            <p>FastAPI with Swagger docs, CORS, logging, and structured JSON responses.</p>
+          </article>
+          <article class="stack-card glass-card">
+            <h3>AI + NLP</h3>
+            <p>spaCy skill extraction paired with TF-IDF and cosine similarity from scikit-learn.</p>
+          </article>
+          <article class="stack-card glass-card">
+            <h3>Persistence</h3>
+            <p>SQLite stores seeded jobs, course recommendations, and analysis history.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta section">
+      <div class="container">
+        <div class="cta-card glass-card">
+          <div>
+            <span class="eyebrow">Launch Ready</span>
+            <h2>SkillMatch AI is ready for local development and demo use.</h2>
+            <p>Start the FastAPI backend, open the frontend, and run end-to-end analysis flows in minutes.</p>
+          </div>
+          <a class="primary-btn" href="#demo">Run The Demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SkillMatch AI</strong>
+        <p>AI-powered career matching with premium UX and production-minded architecture.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#tech-stack">Tech Stack</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

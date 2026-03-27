@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillMatch AI | Skill-to-Job Matching Platform</title>
+    <meta
+      name="description"
+      content="A deployable AI-powered skill-to-job matching platform with candidate analysis, recruiter insights, and gap-based career recommendations."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="topbar">
+          <div class="brand">
+            <span class="brand-mark">SM</span>
+            <div>
+              <strong>SkillMatch AI</strong>
+              <span>Skill-to-job intelligence platform</span>
+            </div>
+          </div>
+          <div class="topbar-links">
+            <a href="#candidate-lab">Candidate Lab</a>
+            <a href="#recruiter-hq">Recruiter HQ</a>
+            <a href="#market-pulse">Market Pulse</a>
+          </div>
+        </nav>
+
+        <div class="hero-grid">
+          <section class="hero-copy">
+            <p class="eyebrow">AI-Powered Recruitment Platform</p>
+            <h1>Match talent to the right job by skills, proof of work, and career readiness.</h1>
+            <p class="hero-text">
+              Built for the problem in your deck: reduce blind applications, rank candidates on real capability, and
+              give both sides actionable insight instead of keyword chaos.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#candidate-lab">Analyze a Candidate</a>
+              <a class="button button-secondary" href="#recruiter-hq">Open Recruiter Dashboard</a>
+            </div>
+
+            <div class="metrics-grid" id="metrics-grid">
+              <article class="metric-card">
+                <span class="metric-label">Active roles</span>
+                <strong class="metric-value" id="metric-jobs">0</strong>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">Profiles ranked</span>
+                <strong class="metric-value" id="metric-candidates">0</strong>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">Readiness index</span>
+                <strong class="metric-value" id="metric-readiness">0%</strong>
+              </article>
+            </div>
+          </section>
+
+          <aside class="hero-panel">
+            <div class="status-card">
+              <div class="status-head">
+                <span class="live-pill">Live Match Engine</span>
+                <span class="status-note">Semantic scoring + gap analysis</span>
+              </div>
+              <div class="backend-strip">
+                <span id="backend-status" class="backend-badge backend-pending">Backend connecting</span>
+                <span id="asset-status" class="backend-note">Stylesheet linked to index</span>
+              </div>
+              <div class="featured-list" id="featured-matches"></div>
+              <div class="pulse-strip">
+                <span>Top demand</span>
+                <div id="demand-tags" class="tag-row"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </header>
+
+      <main>
+        <section class="section section-alt" id="candidate-lab">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Candidate Experience</p>
+              <h2>Resume analysis that turns uploaded files or raw text into job fit, rankings, and an upskilling roadmap.</h2>
+            </div>
+            <p>
+              Upload a resume file or paste profile text, set target roles, and the platform will extract signals,
+              score jobs, and generate the missing-skill path.
+            </p>
+          </div>
+
+          <div class="lab-layout">
+            <form class="panel form-panel" id="resume-form">
+              <div class="input-grid">
+                <label>
+                  <span>Name</span>
+                  <input type="text" name="name" placeholder="Priya Sharma" required />
+                </label>
+                <label>
+                  <span>Headline</span>
+                  <input type="text" name="headline" placeholder="Aspiring ML engineer with NLP projects" />
+                </label>
+                <label>
+                  <span>Location</span>
+                  <input type="text" name="location" placeholder="Bengaluru, India" />
+                </label>
+                <label>
+                  <span>Preferred roles</span>
+                  <input type="text" name="preferred_roles" placeholder="AI/ML Engineer, Data Analyst" />
+                </label>
+              </div>
+
+              <label class="textarea-field upload-field">
+                <span>Resume file</span>
+                <div class="upload-zone" id="upload-zone">
+                  <input
+                    id="resume-file"
+                    class="visually-hidden"
+                    type="file"
+                    name="resume_file"
+                    accept=".pdf,.doc,.docx,.txt,.md,.rtf,.csv,.json"
+                  />
+                  <strong>Drop a resume here or click to browse</strong>
+                  <p id="file-meta" class="upload-meta">Accepted: PDF, DOCX, TXT, MD, RTF, DOC, CSV, or JSON. Max 5MB.</p>
+                </div>
+              </label>
+
+              <label class="textarea-field">
+                <span>Resume / profile text</span>
+                <textarea
+                  name="resume_text"
+                  rows="14"
+                  placeholder="Paste a resume, project summary, or extra context here if you do not want to upload a file..."
+                ></textarea>
+                <small class="field-help">You can upload a file, paste text, or combine both for better analysis.</small>
+              </label>
+
+              <div class="form-footer">
+                <label class="checkbox">
+                  <input type="checkbox" name="save_profile" checked />
+                  <span>Save this profile into the recruiter pipeline</span>
+                </label>
+                <div class="button-cluster">
+                  <button type="button" class="button button-secondary" id="sample-button">Load sample resume</button>
+                  <button type="submit" class="button button-primary" id="analyze-button">Analyze fit</button>
+                </div>
+              </div>
+            </form>
+
+            <section class="panel results-panel">
+              <div class="empty-state" id="analysis-empty">
+                <p class="eyebrow">Waiting for input</p>
+                <h3>Run a candidate analysis to see matches, skill extraction, and coaching suggestions.</h3>
+                <p>
+                  The backend will score every role, explain the fit, and highlight the fastest improvements for better
+                  placement accuracy.
+                </p>
+              </div>
+
+              <div id="analysis-results" hidden>
+                <div class="results-header">
+                  <div>
+                    <p class="eyebrow">Candidate Snapshot</p>
+                    <h3 id="candidate-name">Candidate</h3>
+                    <p id="candidate-summary"></p>
+                    <p id="candidate-source" class="candidate-meta"></p>
+                  </div>
+                  <div class="score-badge">
+                    <span id="candidate-readiness">Promising fit</span>
+                    <strong id="candidate-average-score">0%</strong>
+                  </div>
+                </div>
+
+                <div class="chip-block">
+                  <h4>Extracted skills</h4>
+                  <div class="tag-row" id="candidate-skills"></div>
+                </div>
+
+                <div class="match-grid" id="match-grid"></div>
+
+                <div class="coach-grid">
+                  <article class="coach-card">
+                    <h4>Skill gaps to close</h4>
+                    <ul id="priority-skills" class="clean-list"></ul>
+                  </article>
+                  <article class="coach-card">
+                    <h4>Recommended learning path</h4>
+                    <div id="learning-path" class="stack-list"></div>
+                  </article>
+                </div>
+
+                <article class="coach-card">
+                  <h4>Career direction</h4>
+                  <p id="coach-note"></p>
+                  <div id="career-tracks" class="track-grid"></div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section" id="recruiter-hq">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Recruiter Dashboard</p>
+              <h2>Rank candidates by real fit and spot the gaps that are slowing hiring.</h2>
+            </div>
+            <p>
+              Each card shows role health, top-ranked talent, and the skill shortages visible in your current
+              pipeline.
+            </p>
+          </div>
+
+          <div class="job-grid" id="job-grid"></div>
+        </section>
+
+        <section class="section section-band" id="market-pulse">
+          <div class="market-layout">
+            <article class="panel market-card">
+              <p class="eyebrow">Market Pulse</p>
+              <h2>Demand vs. supply in the platform</h2>
+              <p id="market-note"></p>
+              <div class="supply-demand">
+                <div>
+                  <h4>Most requested skills</h4>
+                  <div id="top-demanded" class="tag-row"></div>
+                </div>
+                <div>
+                  <h4>Strongest candidate supply</h4>
+                  <div id="top-available" class="tag-row"></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel candidate-wall">
+              <p class="eyebrow">Pipeline Highlights</p>
+              <h2>Best-fit profiles currently in the system</h2>
+              <div id="candidate-wall"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Deployable with plain Python. Includes a real API, SQLite persistence, seeded demo data, and responsive UI.</p>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
